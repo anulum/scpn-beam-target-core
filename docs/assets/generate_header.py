@@ -6,22 +6,22 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN Beam Target Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the beam on a stationary target, the
-one-versus-two beam-line class invariant, and the declared
-centre-of-mass cross-section window. The right-hand text panel states
+Both images are original generated artwork derived from this repository's
+own domain surface — the one-versus-two beam-line class invariant and
+the declared centre-of-mass cross-section window. The right-hand text panel states
 only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the accelerator beam line, stationary target
-  and reaction products (used by ``README.md``).
 - ``repo_header_line_invariant.png`` — one beam line for a target,
   exactly two for colliding beams.
 - ``repo_header_energy_window.png`` — the cross-section curve with the
   declared window and flagged energies on both sides.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -254,92 +254,6 @@ def _beamline(
     )
 
 
-def generate_beam_on_target() -> None:
-    """Generate ``repo_header.png``: the beam on a stationary target."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-2.6, 2.6)
-
-    _beamline(ax, 0.7, 5.05, 0.0, plt, direction=1, magnets=5)
-    ax.text(
-        2.6,
-        0.72,
-        "accelerator beam line",
-        color="#667799",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-    ax.text(
-        2.6,
-        -0.78,
-        "energetic light-ion beam",
-        color=GREEN,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-
-    _interaction_glow(ax, 5.55, 0.0, 0.38, 1.15)
-    ax.add_patch(
-        plt.Rectangle(
-            (5.42, -1.15),
-            0.30,
-            2.3,
-            fill=True,
-            fc="#22303f",
-            ec=STEEL,
-            lw=1.8,
-            alpha=0.9,
-        )
-    )
-    ax.text(
-        5.57,
-        -1.45,
-        "stationary target",
-        color="#8899aa",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-
-    for angle in np.linspace(-0.55, 0.55, 7):
-        ax.plot(
-            [5.72, 5.72 + 2.9 * np.cos(angle)],
-            [0.0, 2.9 * np.sin(angle)],
-            color=MAGENTA,
-            lw=0.9,
-            alpha=0.55,
-        )
-    ax.text(
-        8.15,
-        1.35,
-        "reaction products",
-        color=MAGENTA,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-
-    ax.text(
-        5.0,
-        -2.35,
-        "one beam line, one target · the simplest declared geometry",
-        color="#445566",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "One Beam, One Target")
-    _save(fig, plt, "repo_header.png")
-
-
 def generate_line_invariant() -> None:
     """Generate ``repo_header_line_invariant.png``: one line or two."""
     plt = _pyplot()
@@ -565,6 +479,5 @@ def generate_energy_window() -> None:
 
 
 if __name__ == "__main__":
-    generate_beam_on_target()
     generate_line_invariant()
     generate_energy_window()
