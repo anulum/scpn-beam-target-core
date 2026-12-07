@@ -26,7 +26,7 @@ number here as an anchor.
 ## The two tiers
 
 | Tier | Record | Schema | Built from |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | G1, tessellated | `DeviceModel3D` | `scpn.beam-target-3d-model.v1` 1.0.0 | the library's `geometry` group |
 | G2, B-rep | `DeviceModelCAD` | `scpn.beam-target-cad-model.v1` 1.0.0 | the library's `cad` group |
 
@@ -38,7 +38,7 @@ of this package works without a B-rep back-end.
 ## Units and frame
 
 | Quantity | Value |
-|---|---|
+| --- | --- |
 | length | metre |
 | handedness | right |
 | axis | `z` along the beam axis, pointing downstream |
@@ -47,12 +47,12 @@ of this package works without a B-rep back-end.
 ## The bodies depend on the configuration
 
 | Identifier | Bodies, in this order |
-|---|---|
+| --- | --- |
 | `beam_target` | `upstream_beamline`, `target`, `beam_dump` |
 | `colliding_beam` | `upstream_beamline`, `downstream_beamline` |
 
 | Name | Role | Material token |
-|---|---|---|
+| --- | --- | --- |
 | `upstream_beamline` | `beamline` | `beam_pipe` |
 | `downstream_beamline` | `beamline` | `beam_pipe` |
 | `target` | `target` | `target_solid` |

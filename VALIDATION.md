@@ -16,7 +16,7 @@ followed by the evidence record of each implemented capability.
 ## Local gates
 
 | Gate | Command | Scope |
-|---|---|---|
+| --- | --- | --- |
 | Lint | `ruff check .` | all Python under `src/`, `tools/`, `tests/` and `benchmarks/` |
 | Format | `ruff format --check .` | same scope |
 | Typing | `mypy --strict src tools tests benchmarks conftest.py` | zero errors, strict mode |
@@ -27,7 +27,7 @@ followed by the evidence record of each implemented capability.
 | Licensing | `reuse lint` | REUSE 3.x compliance of the full tree |
 | Workflow lint | `actionlint` | all files under `.github/workflows/` |
 | Workflow modularity | `python3 tools/audit_workflows.py` | distributed workflow inventory: single ownership per job, coordinator/gate contract, action pinning, size ceilings |
-| Installed wheel (CI only) | `python -I tools/installed_package_check.py --mode base|cad --checkout <checkout>` in clean environments holding the built wheel with the kernel library (base) or with the CAD extra (cad) | package imported from site-packages, `py.typed` shipped, metadata version and kernel requirement, configuration round trip, deterministic level-0 record and tessellated model of the synthetic reference beam line and target; base must raise `CadUnavailableError` for a CAD request, cad must build a B-rep model with its STEP digest |
+| Installed wheel (CI only) | `python -I tools/installed_package_check.py --mode base \| cad --checkout <checkout>` in clean environments holding the built wheel with the kernel library (base) or with the CAD extra (cad) | package imported from site-packages, `py.typed` shipped, metadata version and kernel requirement, configuration round trip, deterministic level-0 record and tessellated model of the synthetic reference beam line and target; base must raise `CadUnavailableError` for a CAD request, cad must build a B-rep model with its STEP digest |
 | Documentation | `python3 tools/preflight.py --only docs` | UTF-8 readability and relative-link integrity of every Markdown file |
 | Orchestrated | `python3 tools/preflight.py` | fail-closed run of all gates above |
 
@@ -45,7 +45,7 @@ declared and owned exactly once in the versioned inventory
 verifies locally and in hosted CI.
 
 | Workflow | Purpose |
-|---|---|
+| --- | --- |
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, domain policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage |
@@ -275,7 +275,7 @@ tuples are transcriptions read against the rendered page, because no
 helium-3 mass is on file.
 
 | Printed | Where | Recovered |
-|---|---|---|
+| --- | --- | --- |
 | ten D-T reaction rates, 1 keV to 1000 keV | page 45 table | every one, rounding to the printed two significant figures |
 | ten D-D (1a + 1b) and ten T-T reaction rates | page 45 table | every one, the same way, with reduced mass m/2 and lab ratio 2 |
 | `m_e/m_D` as `2.72e-4` and as `1/3670` | page 44 | each recovers the other |

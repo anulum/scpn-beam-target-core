@@ -45,7 +45,7 @@ as an anchor.
 **Let the body set depend on the configuration.**
 
 | Identifier | Bodies |
-|---|---|
+| --- | --- |
 | `beam_target` | `upstream_beamline`, `target`, `beam_dump` |
 | `colliding_beam` | `upstream_beamline`, `downstream_beamline` |
 
@@ -77,7 +77,7 @@ Measured over a grid at the reference envelope, whose bore is three
 centimetres:
 
 | linear | angular | narrowest margin | cost |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1e-4 | 0.1 | 24x | 3.3 s |
 | 1e-4 | 0.02 | 150x | 4.9 s |
 | **1e-5** | **0.1** | **24x** | **7.7 s** |

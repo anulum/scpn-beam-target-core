@@ -17,7 +17,7 @@ IEEE-754 binary64 on the Python floor (energies in keV, currents in mA,
 cross sections in barn, rates in cm³/s, power in W):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/cross_section.py` | Duane total cross section `[A5 + A2 / ((A4 - A3 E)^2 + 1)] / (E (exp(A1 / sqrt E) - 1))`; the Maxwellian average used only to verify the transcription | `* / - +`, `sqrt`, **`expm1`**, the square `x ** 2` (platform `pow`); the average adds **`exp`**, **`pow(x, -1.5)`**, `sqrt`, `pi` |
 | `physics/beam.py` | ion rate `I / (Z e)`, beam power `E I / Z` | `* /` |
 | `configuration.py` | equal-mass centre-of-mass energy | `* /` |
@@ -52,14 +52,14 @@ performance measurement. Parameters: 20000 closed-form points and
 ### `closed_forms` (six Duane cross sections, ion rate and beam power per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 3.001 | 4.271 | 5.143 | 3.243 | 333231 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 33.072 | 41.819 | 44.185 | 33.220 | 30237 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

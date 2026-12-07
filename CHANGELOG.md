@@ -14,12 +14,30 @@ SCPN Beam Target Core — CHANGELOG
 
 ### Added
 
+- Supply-chain and CI hardening: every workflow job starts with the pinned
+  egress-hardening step; the security audit scans every requirements lock
+  with osv-scanner and runs the repository's own Semgrep rules
+  (`.semgrep.yml`) in a digest-pinned container without network; pull
+  requests get a dependency review. `tests/test_ci_hardening.py` keeps the
+  arrangement in place.
+- Lint hooks for YAML (yamllint), Markdown (markdownlint-cli2) and TOML
+  (taplo), and a conventional-commit form check at commit-msg beside the
+  trailer check.
 - The Zenodo archive of release 0.1.0 in the README and the citation file:
   a DOI badge for the concept DOI `10.5281/zenodo.24908764`, a citation paragraph naming
   the concept and version DOIs, and both DOIs in `CITATION.cff` (`doi` holds
   the concept DOI, as in the group's other cores).
 - The OpenSSF Scorecard badge, now that the Scorecard workflow publishes its
   result.
+
+### Changed
+
+- Markdown and TOML files follow the new linters: table separator rows carry
+  spaces; e-mail addresses are autolinked; the NOTICE title is a heading; pipes
+  inside code in table cells are escaped, so those rows render as one cell;
+  repeated `Added` and `Changed` and `Fixed` lists within a release section are
+  one list (no entry changed); TOML comments are aligned (`pyproject.toml`; the
+  data are unchanged).
 
 ## [0.1.0] - 2026-12-06
 
@@ -33,6 +51,11 @@ SCPN Beam Target Core — CHANGELOG
   Booleans, integral and fractional floats, NaN and infinity used to be
   accepted or to fail with a bare `TypeError`; a charge of `True` or `1.5`
   produced a rate. Valid integers keep their results.
+
+- Added the nullable `timing_uncertainty_s` channel member (always `null`;
+  no event-relative candidate is applicable) so the diagnostic-plan
+  channel shape matches the portfolio-uniform envelope 1.1.0 contract;
+  fixture regenerated and re-pinned.
 
 ### Security
 
@@ -69,76 +92,6 @@ SCPN Beam Target Core — CHANGELOG
   (`requirements-build.txt`), installed into clean base and CAD environments
   and exercised from outside the checkout by `tools/installed_package_check.py`.
 
-### Changed
-
-- The README opens with the group's illustrated header image, described by
-  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
-  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
-  logos. The owner's brand marks are in `docs/assets/brand/` under
-  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
-  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
-  writes `repo_header.png`.
-- The development and audit tools move to ruff 0.17.6, mypy 2.4.1, pytest
-  9.2.0, coverage 7.18.0, hypothesis 6.170.29, PyYAML 6.0.4, types-PyYAML
-  6.0.12.20261206, reuse 6.3.0 and cyclonedx-bom 9.0.2, with every lock
-  regenerated; the code-scanning, Scorecard and Go set-up actions and the
-  reuse and typos hooks move to their newest releases, and the Scorecard
-  workflow publishes its result.
-- **Level-0 record schema `1.1.0`** (`scpn.beam-target-level0-physics.v1`):
-  the record carries its declared inputs (reaction and charge number), so
-  it replays from the configuration document and itself alone.
-  `beam_inputs_from_record` and `replay_level0` are new public functions;
-  `replay_level0` refuses another schema or version, another configuration
-  and any record that does not recompute to the same bytes. The bytes and
-  digest of every level-0 record change; 1.0.0 records are refused, not
-  upgraded (ADR 0005 addendum).
-
-- The formulary citations name the right page: the Duane coefficients and
-  the thermal-average table are on page 45, not 44 (the fit and the mass
-  ratios are on 44). The claim that averaging verifies all six coefficient
-  tuples is corrected: it verified D-T only. Two new anchors recover the
-  printed D-D (both branches) and T-T columns, so four tuples are now
-  verified by the document; D-He3 and T-He3 remain transcriptions. No value
-  changes.
-
-- The physical constants in `physics/cross_section.py` name their edition:
-  the five-figure CODATA 1986 values the 2019 NRL Plasma Formulary prints
-  (p. 14) and the three-figure mass ratios of its p. 44, each with its
-  offset from CODATA 2022 and its effect on the derived masses, ion rate and
-  lab-to-centre-of-mass ratio. No value, output or digest changes; a test
-  binds every edition and offset.
-
-- `scpn_beam_target_core.observability` is now a package with one module
-  per responsibility — vocabulary, catalogue binding, frames, clocks, signals
-  and channels, plan composition, record parsing — behind the unchanged
-  public import path. The 33 public names, canonical plan bytes and refusal
-  behaviour are unchanged.
-
-- The documentation gate reads only files git would publish, so a
-  git-ignored private tree is never link-checked (it failed the gate locally
-  while passing in CI, where that tree is absent). Hooks without their own
-  stage list run before a commit and before a push only; commit-msg runs the
-  trailer guard alone.
-- Local and hosted gates check the same cohorts: `make typecheck` now checks
-  `src/` as CI does, `make test` measures `src/` as CI does, `conftest.py`
-  joins the typed cohort everywhere, and `make validate` runs the workflow
-  audit. A parity test binds the make targets and the preflight plan to the
-  hosted workflows, and an enrollment test maps every tracked file to exactly
-  one gated surface.
-
-- Install every CI dependency from hash-locked requirement sets with
-  `--require-hashes`: the development toolchain, the CAD extra, the audit
-  and inventory tools, and the first-party kernel library by source-archive
-  digest at the commit pinned in `pyproject.toml`. `make lock` regenerates
-  the sets; the package itself installs with `--no-deps`. Toolchain, action
-  and interpreter pins move to their newest releases.
-- Align Ruff, coverage and CycloneDX with the current compatible validation
-  chain. Keep optional CAD on Trame 3 until the pinned kernel dependency is
-  migrated with its full device contract; the current VTK adapter requires
-  `trame-client<4`.
-
-### Added
-
 - Diagnostic-plan depth: per-channel signal inventories, frame
   transformations with a fixed kind-admissibility table and connectivity
   rule, and a clock topology partitioning the physical clocks into rooted
@@ -147,15 +100,6 @@ SCPN Beam Target Core — CHANGELOG
   fixture is regenerated from the public surface and re-pinned. All new
   members are declarations: no observation, phase, mapping, or control
   authority is created.
-
-### Fixed
-
-- Added the nullable `timing_uncertainty_s` channel member (always `null`;
-  no event-relative candidate is applicable) so the diagnostic-plan
-  channel shape matches the portfolio-uniform envelope 1.1.0 contract;
-  fixture regenerated and re-pinned.
-
-### Added
 
 - Local gate parity with the wider ecosystem: the pre-commit chain now
   also runs REUSE licensing compliance and a typographical checker
@@ -235,6 +179,72 @@ SCPN Beam Target Core — CHANGELOG
   permissions; no publication or deployment workflows).
 
 ### Changed
+
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
+  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
+  writes `repo_header.png`.
+- The development and audit tools move to ruff 0.17.6, mypy 2.4.1, pytest
+  9.2.0, coverage 7.18.0, hypothesis 6.170.29, PyYAML 6.0.4, types-PyYAML
+  6.0.12.20261206, reuse 6.3.0 and cyclonedx-bom 9.0.2, with every lock
+  regenerated; the code-scanning, Scorecard and Go set-up actions and the
+  reuse and typos hooks move to their newest releases, and the Scorecard
+  workflow publishes its result.
+- **Level-0 record schema `1.1.0`** (`scpn.beam-target-level0-physics.v1`):
+  the record carries its declared inputs (reaction and charge number), so
+  it replays from the configuration document and itself alone.
+  `beam_inputs_from_record` and `replay_level0` are new public functions;
+  `replay_level0` refuses another schema or version, another configuration
+  and any record that does not recompute to the same bytes. The bytes and
+  digest of every level-0 record change; 1.0.0 records are refused, not
+  upgraded (ADR 0005 addendum).
+
+- The formulary citations name the right page: the Duane coefficients and
+  the thermal-average table are on page 45, not 44 (the fit and the mass
+  ratios are on 44). The claim that averaging verifies all six coefficient
+  tuples is corrected: it verified D-T only. Two new anchors recover the
+  printed D-D (both branches) and T-T columns, so four tuples are now
+  verified by the document; D-He3 and T-He3 remain transcriptions. No value
+  changes.
+
+- The physical constants in `physics/cross_section.py` name their edition:
+  the five-figure CODATA 1986 values the 2019 NRL Plasma Formulary prints
+  (p. 14) and the three-figure mass ratios of its p. 44, each with its
+  offset from CODATA 2022 and its effect on the derived masses, ion rate and
+  lab-to-centre-of-mass ratio. No value, output or digest changes; a test
+  binds every edition and offset.
+
+- `scpn_beam_target_core.observability` is now a package with one module
+  per responsibility — vocabulary, catalogue binding, frames, clocks, signals
+  and channels, plan composition, record parsing — behind the unchanged
+  public import path. The 33 public names, canonical plan bytes and refusal
+  behaviour are unchanged.
+
+- The documentation gate reads only files git would publish, so a
+  git-ignored private tree is never link-checked (it failed the gate locally
+  while passing in CI, where that tree is absent). Hooks without their own
+  stage list run before a commit and before a push only; commit-msg runs the
+  trailer guard alone.
+- Local and hosted gates check the same cohorts: `make typecheck` now checks
+  `src/` as CI does, `make test` measures `src/` as CI does, `conftest.py`
+  joins the typed cohort everywhere, and `make validate` runs the workflow
+  audit. A parity test binds the make targets and the preflight plan to the
+  hosted workflows, and an enrollment test maps every tracked file to exactly
+  one gated surface.
+
+- Install every CI dependency from hash-locked requirement sets with
+  `--require-hashes`: the development toolchain, the CAD extra, the audit
+  and inventory tools, and the first-party kernel library by source-archive
+  digest at the commit pinned in `pyproject.toml`. `make lock` regenerates
+  the sets; the package itself installs with `--no-deps`. Toolchain, action
+  and interpreter pins move to their newest releases.
+- Align Ruff, coverage and CycloneDX with the current compatible validation
+  chain. Keep optional CAD on Trame 3 until the pinned kernel dependency is
+  migrated with its full device contract; the current VTK adapter requires
+  `trame-client<4`.
 
 - Studio portfolio descriptor schema ratified at version 1.1.0 after
   downstream review, before any consumer adoption (1.0.0 superseded
