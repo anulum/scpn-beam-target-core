@@ -20,11 +20,12 @@ them on page 45, a table of Maxwellian-averaged reaction rates. One
 implies the other, so averaging the fit reproduces the table — and does,
 at the precision the table is printed to, for every one of its ten D-T
 entries. The D-D (both branches together) and T-T columns are recovered
-the same way with the equal-mass reduced mass and lab ratio, so four of
-the six tuples are verified by the document itself; the D-He3 and T-He3
-tuples are transcriptions read against the rendered page, because no
-helium-3 mass is on file. It is a verification instrument, not a relation
-of the beam-target family.
+the same way with the equal-mass reduced mass and lab ratio. The D-He3 and
+T-He3 columns need the mass of the helium-3 nucleus, which the formulary
+does not print; with the CODATA 2022 helion mass they are recovered too,
+so all six tuples are verified against the printed table. The helion mass
+is the one constant here from outside the filed document. It is a
+verification instrument, not a relation of the beam-target family.
 """
 
 from __future__ import annotations
@@ -58,7 +59,9 @@ ELECTRON_DEUTERON_MASS_RATIO: Final = 2.72e-4
 ELECTRON_TRITON_MASS_RATIO: Final = 1.82e-4
 """Mass ratios printed on page 44 beside the reactions themselves. Taking
 the ion masses from these rather than from a nuclear data table keeps
-every constant in this module inside the one filed document. They carry
+every constant the device relations use inside the one filed document;
+the helion mass below is the single exception and serves verification
+only. They carry
 three figures, so the masses derived from them are the coarsest constants
 here: against CODATA 2022 the deuteron mass is 1.6e-3 relative high and
 the triton mass 4.4e-4 low, which puts the D-T reduced mass 8.0e-4 and the
@@ -68,6 +71,16 @@ ones used, and the reactivity table is reproduced with them."""
 
 DEUTERON_MASS_KG: Final = ELECTRON_MASS_KG / ELECTRON_DEUTERON_MASS_RATIO
 TRITON_MASS_KG: Final = ELECTRON_MASS_KG / ELECTRON_TRITON_MASS_RATIO
+HELION_MASS_KG: Final = 5.0064127862e-27
+"""Mass of the helium-3 nucleus (the helion), CODATA 2022 recommended value,
+standard uncertainty 1.6e-36 kg (NIST, *Fundamental Physical Constants*,
+https://physics.nist.gov/cuu/Constants/Table/allascii.txt). It is a nuclear
+mass: no electron mass and no atomic binding correction is applied. The
+formulary prints no helium-3 mass, so this is the one constant in this
+module taken from outside it. It serves the thermal averages of the D-He3
+and T-He3 fits only; ten figures beside the three-figure deuteron and
+triton masses change nothing the two-figure table can resolve."""
+
 DT_REDUCED_MASS_KG: Final = (
     DEUTERON_MASS_KG * TRITON_MASS_KG / (DEUTERON_MASS_KG + TRITON_MASS_KG)
 )

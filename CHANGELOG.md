@@ -14,6 +14,16 @@ SCPN Beam Target Core — CHANGELOG
 
 ### Added
 
+- `HELION_MASS_KG`, the CODATA 2022 mass of the helium-3 nucleus, in
+  `physics.cross_section`. With it the thermal averages of the D-He3 and
+  T-He3 fits reproduce their columns of the formulary's page 45: all
+  seventeen entries printed to two significant figures, and the three
+  printed as a bare power of ten as decades. All six coefficient tuples
+  are now verified against the printed table; D-He3 and T-He3 were
+  transcriptions until now. The incident ion is the one page 44 prints
+  first (`D + He3`, `He3 + T`); the D-He3 column is not reproduced with
+  the two ions exchanged, which the tests assert. No value of an existing
+  constant, record or digest changes.
 - `SECURITY-INSIGHTS.yml`, an OpenSSF Security Insights 2.2.0 document of the
   reporting route, the owner, the licence, the linked policies, the security
   tools the workflows run and the release distribution points, and
@@ -65,6 +75,13 @@ SCPN Beam Target Core — CHANGELOG
   repeated `Added` and `Changed` and `Fixed` lists within a release section are
   one list (no entry changed); TOML comments are aligned (`pyproject.toml`; the
   data are unchanged).
+
+### Fixed
+
+- The checks of the printed reaction-rate table compared with pytest's
+  default absolute tolerance of 1e-12, which every tabulated rate is below,
+  so they asserted nothing. The absolute tolerance is now zero and the
+  relative one decides; every printed D-T, D-D and T-T entry still passes.
 
 ## [0.1.0] - 2026-12-06
 

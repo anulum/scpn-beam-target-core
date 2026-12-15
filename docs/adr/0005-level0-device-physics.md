@@ -58,9 +58,11 @@ bookkeeping, and a level-0 record that composes them at the right energy.
   charged beam of one milliampere at one kiloelectronvolt carries exactly
   one watt.
 
-Every constant — the electron mass, the ion mass ratios, the elementary
-charge, the barn — is taken from the one filed document, so the whole
-computation closes inside a single source.
+Every constant of the device relations — the electron mass, the ion mass
+ratios, the elementary charge, the barn — is taken from the one filed
+document, so the whole computation closes inside a single source. The
+helion mass (CODATA 2022) is used only to verify two coefficient tuples
+against the printed table, as described below.
 
 ## Anchoring: a cross-check inside one document
 
@@ -71,10 +73,10 @@ it verifies that the D-T coefficient tuple was transcribed correctly from
 a scanned page, and it does so against ten printed values spanning three
 decades of temperature and five of reactivity. The D-D column (both
 branches together) and the T-T column are recovered the same way from
-the printed deuteron and triton masses (added 2026-10-31), so four of
-the six tuples are verified by the document itself; the D-He3 and T-He3
-tuples are transcriptions read against the rendered page, because no
-helium-3 mass is on file.
+the printed deuteron and triton masses (added 2026-10-31). The D-He3 and
+T-He3 columns are recovered with the CODATA 2022 helion mass (added
+2026-12-15), because the formulary prints no helium-3 mass; all six
+tuples are now verified against the printed table.
 
 **All ten are recovered at the precision they are printed to.** Each
 computed value rounds to the printed two significant figures exactly.

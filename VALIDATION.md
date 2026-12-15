@@ -269,10 +269,12 @@ the Duane coefficients and, below them on page 45, a table of
 Maxwellian-averaged D-T reaction rates; one implies the other, so
 averaging the fit verifies the transcription of the D-T coefficient
 tuple. The D-D column (both branches together) and the T-T column are
-recovered the same way from the printed deuteron and triton masses, so
-four of the six tuples are verified by the document; the D-He3 and T-He3
-tuples are transcriptions read against the rendered page, because no
-helium-3 mass is on file.
+recovered the same way from the printed deuteron and triton masses. The
+D-He3 and T-He3 columns are recovered with the CODATA 2022 helion mass,
+the one constant from outside the formulary, which prints no helium-3
+mass: all seventeen entries printed to two significant figures are
+reproduced, and the three printed as a bare power of ten hold as decades.
+All six tuples are therefore verified against the printed table.
 
 | Printed | Where | Recovered |
 | --- | --- | --- |

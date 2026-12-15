@@ -70,6 +70,41 @@ PRINTED_TT_REACTIVITY_CM3_PER_S: Final = (
 )
 """Maxwellian-averaged T-T reaction rates, page 45."""
 
+PRINTED_DHE3_REACTIVITY_CM3_PER_S: Final = (
+    (2.0, 1.4e-23),
+    (5.0, 6.7e-21),
+    (10.0, 2.3e-19),
+    (20.0, 3.8e-18),
+    (50.0, 5.4e-17),
+    (100.0, 1.6e-16),
+    (200.0, 2.4e-16),
+    (500.0, 2.3e-16),
+    (1000.0, 1.8e-16),
+)
+"""Maxwellian-averaged D-He3 reaction rates, page 45: the nine entries
+printed to two significant figures."""
+
+PRINTED_THE3_REACTIVITY_CM3_PER_S: Final = (
+    (5.0, 2.1e-22),
+    (10.0, 1.2e-20),
+    (20.0, 2.6e-19),
+    (50.0, 5.3e-18),
+    (100.0, 2.7e-17),
+    (200.0, 9.2e-17),
+    (500.0, 2.9e-16),
+    (1000.0, 5.2e-16),
+)
+"""Maxwellian-averaged T-He3 reaction rates, page 45: the eight entries
+printed to two significant figures."""
+
+PRINTED_HELIUM3_DECADES: Final = (
+    ("d_he3", 1.0, -26),
+    ("t_he3", 1.0, -28),
+    ("t_he3", 2.0, -25),
+)
+"""The three entries of the helium-3 columns that page 45 prints as a bare
+power of ten: reaction, temperature in keV and the printed exponent."""
+
 PRINTED_MASS_RATIO_PAIRS: Final = (
     ("m_e/m_D", 2.72e-4, 3670.0),
     ("m_e/m_T", 1.82e-4, 5496.0),

@@ -22,10 +22,13 @@ import pytest
 
 from physics_fixtures import (
     PRINTED_DD_REACTIVITY_CM3_PER_S,
+    PRINTED_DHE3_REACTIVITY_CM3_PER_S,
     PRINTED_DT_REACTIVITY_CM3_PER_S,
+    PRINTED_HELIUM3_DECADES,
     PRINTED_MASS_RATIO_PAIRS,
     PRINTED_MASS_RATIO_ROOTS,
     PRINTED_SIGNIFICANT_FIGURES,
+    PRINTED_THE3_REACTIVITY_CM3_PER_S,
     PRINTED_TT_REACTIVITY_CM3_PER_S,
     round_to_significant_figures,
 )
@@ -38,6 +41,7 @@ from scpn_beam_target_core.physics.cross_section import (
     DUANE_COEFFICIENTS,
     ELECTRON_DEUTERON_MASS_RATIO,
     ELECTRON_TRITON_MASS_RATIO,
+    HELION_MASS_KG,
     REACTIONS,
     TRITON_MASS_KG,
     maxwellian_reactivity_cm3_per_s,
@@ -128,7 +132,7 @@ def test_every_printed_thermal_average_is_recovered_at_its_printed_precision() -
         computed = maxwellian_reactivity_cm3_per_s("d_t", temperature)
         assert round_to_significant_figures(
             computed, PRINTED_SIGNIFICANT_FIGURES
-        ) == pytest.approx(printed, rel=1e-9)
+        ) == pytest.approx(printed, rel=1e-9, abs=0.0)
 
 
 @pytest.mark.parametrize(
@@ -160,7 +164,102 @@ def test_equal_mass_averages_recover_their_printed_columns(
         )
         assert round_to_significant_figures(
             computed, PRINTED_SIGNIFICANT_FIGURES
-        ) == pytest.approx(printed, rel=1e-9)
+        ) == pytest.approx(printed, rel=1e-9, abs=0.0)
+
+
+HELIUM3_PRINTED_ORDER_KG = {
+    "d_he3": (DEUTERON_MASS_KG, HELION_MASS_KG),
+    "t_he3": (HELION_MASS_KG, TRITON_MASS_KG),
+}
+"""Incident and target masses of the two helium-3 reactions in the order page
+44 prints them: reaction 3 is ``D + He3`` and reaction 5 is ``He3 + T``, and
+the fit's energy is that of the first ion with the second at rest."""
+
+
+def helium3_average(
+    reaction: str, temperature_kev: float, *, reversed_order: bool
+) -> float:
+    """Average a helium-3 fit in the printed order of its ions or the reverse.
+
+    Parameters
+    ----------
+    reaction
+        ``d_he3`` or ``t_he3``.
+    temperature_kev
+        Maxwellian temperature.
+    reversed_order
+        ``False`` for the incident ion page 44 prints first; ``True`` for the
+        two ions exchanged.
+
+    Returns
+    -------
+    float
+        The reaction rate coefficient in cubic centimetres per second.
+    """
+    incident, target = HELIUM3_PRINTED_ORDER_KG[reaction]
+    if reversed_order:
+        incident, target = target, incident
+    return maxwellian_reactivity_cm3_per_s(
+        reaction,
+        temperature_kev,
+        incident * target / (incident + target),
+        (incident + target) / target,
+    )
+
+
+@pytest.mark.parametrize(
+    ("reaction", "printed_table"),
+    [
+        ("d_he3", PRINTED_DHE3_REACTIVITY_CM3_PER_S),
+        ("t_he3", PRINTED_THE3_REACTIVITY_CM3_PER_S),
+    ],
+    ids=["d-he3", "t-he3"],
+)
+def test_helium3_averages_recover_their_printed_columns(
+    reaction: str, printed_table: tuple[tuple[float, float], ...]
+) -> None:
+    """The D-He3 and T-He3 columns of page 45 verify the last two tuples.
+
+    The formulary prints no helium-3 mass, so these two averages take the
+    CODATA 2022 helion mass, with the incident ion the one page 44 prints
+    first: the deuteron in ``D + He3`` and helium-3 in ``He3 + T``. Every
+    entry printed to two significant figures is reproduced.
+    """
+    for temperature, printed in printed_table:
+        computed = helium3_average(reaction, temperature, reversed_order=False)
+        assert round_to_significant_figures(
+            computed, PRINTED_SIGNIFICANT_FIGURES
+        ) == pytest.approx(printed, rel=1e-9, abs=0.0)
+
+
+@pytest.mark.parametrize(("reaction", "temperature", "decade"), PRINTED_HELIUM3_DECADES)
+def test_helium3_averages_fall_in_their_printed_decades(
+    reaction: str, temperature: float, decade: int
+) -> None:
+    """The three entries printed as a bare power of ten hold as decades.
+
+    Page 45 gives 10^-26, 10^-28 and 10^-25 for the lowest temperatures of
+    the two columns. A bare power of ten carries no mantissa to round to,
+    so the check is the decade the average falls in.
+    """
+    computed = helium3_average(reaction, temperature, reversed_order=False)
+    assert math.floor(math.log10(computed)) == decade
+
+
+def test_the_deuteron_is_the_incident_nucleus_of_the_d_he3_fit() -> None:
+    """With helium-3 incident, no printed D-He3 entry is reproduced.
+
+    The fit's energy argument is the incident ion's energy with the target
+    at rest, so the average depends on which nucleus is incident. The
+    printed column agrees with the deuteron incident, as page 44 prints
+    reaction 3, and not with the two ions exchanged: the check would catch
+    a swapped order.
+    """
+    for temperature, printed in PRINTED_DHE3_REACTIVITY_CM3_PER_S:
+        exchanged = helium3_average("d_he3", temperature, reversed_order=True)
+        assert round_to_significant_figures(
+            exchanged, PRINTED_SIGNIFICANT_FIGURES
+        ) != pytest.approx(printed, rel=1e-9, abs=0.0)
 
 
 def test_the_average_is_converged_at_the_default_sample_count() -> None:
@@ -212,7 +311,7 @@ def test_the_printed_mass_ratios_agree_with_their_printed_reciprocals(
     """
     assert round_to_significant_figures(
         1.0 / reciprocal, PRINTED_SIGNIFICANT_FIGURES + 1
-    ) == pytest.approx(ratio, rel=1e-9)
+    ) == pytest.approx(ratio, rel=1e-9, abs=0.0)
     assert abs(1.0 / ratio - reciprocal) < 0.01 * reciprocal
     assert name
 
