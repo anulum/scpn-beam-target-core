@@ -42,6 +42,8 @@ from scpn_beam_target_core.geometry import (
     build_device_cad,
 )
 
+pytestmark = pytest.mark.cad
+
 #: The strongest guarantee the declared bound makes on any body. Measured:
 #: the widest is the beam pipe's at 0.0667 %.
 BOUND_CEILING = 1e-3

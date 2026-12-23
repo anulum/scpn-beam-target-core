@@ -254,8 +254,10 @@ def build_device_cad(
         ``colliding_beam``.
     segments
         Segment count of the tier-G1 reference mesh of the comparison.
-    linear_deflection_m, angular_deflection_rad
-        Mesher deflections of the faceting comparison.
+    linear_deflection_m
+        Largest chord distance to the true surface, in metres.
+    angular_deflection_rad
+        Largest angle between adjacent facet normals, in radians.
 
     Returns
     -------

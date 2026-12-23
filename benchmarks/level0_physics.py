@@ -41,15 +41,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_beam_target_core.configuration import (  # noqa: E402
+from scpn_beam_target_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_beam_target_core.parameters import BeamLine  # noqa: E402
-from scpn_beam_target_core.physics import (  # noqa: E402
+from scpn_beam_target_core.parameters import BeamLine
+from scpn_beam_target_core.physics import (
     REACTIONS,
     BeamInputs,
     beam_power_w,
@@ -57,6 +54,8 @@ from scpn_beam_target_core.physics import (  # noqa: E402
     level0_physics,
     total_cross_section_barn,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-beam-target-core.level0-physics-benchmark.v1"
 NATIVE_STATUS: Final = (
@@ -235,7 +234,7 @@ def provenance() -> dict[str, Any]:
     if git is not None:
         with contextlib.suppress(OSError):
             # A fixed argument vector with the resolved executable; no shell.
-            commit = subprocess.run(  # noqa: S603
+            commit = subprocess.run(
                 [git, "rev-parse", "HEAD"],
                 cwd=ROOT,
                 capture_output=True,
