@@ -21,6 +21,7 @@ import json
 from typing import Any
 
 import pytest
+from test_parser_properties import call_on_fixed_stack
 
 from physics_fixtures import synthetic_configuration
 from scpn_beam_target_core import configuration_from_bytes
@@ -130,14 +131,20 @@ def test_a_non_canonical_spelling_is_refused() -> None:
         (b"[]", "exactly"),
         (b'{"schema": NaN}', "non-finite"),
         (b'{"schema": 1, "schema": 2}', "duplicate member"),
-        (b"[" * 100_000 + b"]" * 100_000, "nesting"),
     ],
-    ids=["utf8", "truncated", "array", "nan", "duplicate", "deep"],
+    ids=["utf8", "truncated", "array", "nan", "duplicate"],
 )
 def test_a_malformed_document_is_refused(data: bytes, match: str) -> None:
     """Malformed bytes raise the family error, never a decoder exception."""
     with pytest.raises(DeviceConfigurationError, match=match):
         replay_level0(synthetic_configuration(), data)
+
+
+def test_a_too_deep_document_is_refused() -> None:
+    """Nesting deeper than the interpreter can follow raises the family error."""
+    data = b"[" * 100_000 + b"]" * 100_000
+    with pytest.raises(DeviceConfigurationError, match="nesting"):
+        call_on_fixed_stack(replay_level0, synthetic_configuration(), data)
 
 
 @pytest.mark.parametrize(
